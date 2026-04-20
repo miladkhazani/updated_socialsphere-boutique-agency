@@ -1,0 +1,99 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+  --font-display: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-condensed: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-warm-white: #F7F7F4;
+  --color-soft-gray: #E9E9E6;
+  --color-charcoal: #252525;
+  --color-deep-gray: #3A3A3A;
+  --color-silver: #C9CCD1;
+  --color-chrome: #DCE3EA;
+  --color-black: #111111;
+}
+
+@layer base {
+  html {
+    font-size: 90%; /* Global typography scale reduction (approx 10%) */
+  }
+
+  body {
+    @apply bg-warm-white text-black font-sans antialiased selection:bg-silver selection:text-black min-h-screen;
+    width: 100%;
+  }
+
+  /* Futuristic Grid Background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: 
+      linear-gradient(to right, rgba(0,0,0,0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0,0,0,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: -1;
+  }
+}
+
+@layer utilities {
+  .perspective-1000 {
+    perspective: 1000px;
+  }
+
+  .text-editorial {
+    @apply font-serif italic tracking-tight;
+  }
+  
+  .glass-panel {
+    @apply bg-white/5 backdrop-blur-xl border border-white/10;
+  }
+
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .chrome-gradient {
+    background: linear-gradient(135deg, #C9CCD1 0%, #DCE3EA 50%, #F7F7F4 100%);
+  }
+
+  .chrome-text {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(to bottom right, #111111, #C9CCD1);
+  }
+
+  .brutal-border {
+    @apply border border-black/10;
+  }
+
+  .mask-fade-bottom {
+    mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+  }
+
+  .animate-spin-slow {
+    animation: spin 20s linear infinite;
+  }
+
+  @keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Molten Drifting Animation */
+  @keyframes molten-drift {
+    0%, 100% { transform: translate(0, 0) rotate(0deg) scale(1); }
+    33% { transform: translate(15px, -10px) rotate(2deg) scale(1.05); }
+    66% { transform: translate(-10px, 15px) rotate(-2deg) scale(0.95); }
+  }
+
+  .animate-molten-drift {
+    animation: molten-drift 12s ease-in-out infinite;
+  }
+}
